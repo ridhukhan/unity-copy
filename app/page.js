@@ -11,8 +11,8 @@ export default function HOME() {
   const UPLOAD_PRESET = "radhakrishnacopy"
 
   const [founders, setFounders] = useState([
-    { id: 1, name: "প্রতিষ্ঠাতা ১", image: "https://placehold.co/150" },
-    { id: 2, name: "প্রতিষ্ঠাতা ২", image: "https://placehold.co/150" },
+    { id: 1, name: "প্রতিষ্ঠাতা ১", image: "https://res.cloudinary.com/dfzaefrkt/image/upload/v1789045133/wnswdw6oh5swnksgmmgm.jpg" },
+    { id: 2, name: "প্রতিষ্ঠাতা ২", image: "https://res.cloudinary.com/dfzaefrkt/image/upload/v1789045888/hkrrqpywevhj56vvfvdy.jpg" },
   ])
 
   const [directors, setDirectors] = useState([
