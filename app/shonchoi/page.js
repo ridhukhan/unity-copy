@@ -282,7 +282,7 @@ export default function Shonchoi() {
           }}
           onFocus={() => setIsDropdownOpen(true)}
           placeholder="নাম দিয়ে সার্চ করুন..."
-          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg p-2.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
+          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg  shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
         />
         {isDropdownOpen && filteredSuggestions.length > 0 && (
           <div className="absolute left-0 right-0 mt-1 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 z-40">
