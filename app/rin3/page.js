@@ -255,9 +255,9 @@ export default function Rin() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 text-black pt-20">
+    <div className="max-w-4xl mx-auto p-4 text-black pt-17">
       {/* অবশিষ্ট ঋণ কার্ড */}
-      <div className="w-full text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
+      <div className="w-full text-center mt-1 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
         <h1>
           অবশিষ্ট ঋণ:{" "}
           {loading ? (
@@ -269,7 +269,7 @@ export default function Rin() {
       </div>
 
       {/* সার্চ বার (অবশিষ্ট ঋণ কার্ডের ঠিক নিচে এবং সমান প্রস্থে) */}
-      <div ref={searchContainerRef} className="relative w-full mt-4 z-30">
+      <div ref={searchContainerRef} className="relative w-full mt-1 z-30">
         <input
           type="text"
           value={searchQuery}
@@ -279,7 +279,7 @@ export default function Rin() {
           }}
           onFocus={() => setIsDropdownOpen(true)}
           placeholder="নাম দিয়ে সার্চ করুন..."
-          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg p-2.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
+          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg  shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
         />
         {isDropdownOpen && filteredSuggestions.length > 0 && (
           <div className="absolute left-0 right-0 mt-1 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 z-40">
