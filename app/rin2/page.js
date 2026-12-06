@@ -1,20 +1,16 @@
 "use client";
 
-import { useState, useEffect ,useRef} from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
-import {
-  DragDropContext,
-  Droppable,
-  Draggable,
-} from "@hello-pangea/dnd";
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { useAppData } from "@/context/DataContext";
 
 export default function Rin() {
- const { 
-    rinData2: members = [], 
-    setRinData2: setMembers, 
-    isLoading: loading, 
-    refetchAll 
+  const {
+    rinData2: members = [],
+    setRinData2: setMembers,
+    isLoading: loading,
+    refetchAll,
   } = useAppData();
 
   const [isAdmin, setIsAdmin] = useState(false);
@@ -31,10 +27,13 @@ export default function Rin() {
   const [transactions, setTransactions] = useState([
     { date: "", joma: 0, comments: "" },
   ]);
- // Search and Scroll State/Ref
+
+  // Search and Scroll State/Ref
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const memberRefs = useRef({});
+  const searchContainerRef = useRef(null);
+
   const checkAdminStatus = async () => {
     try {
       const res = await fetch("/api/me");
@@ -45,11 +44,25 @@ export default function Rin() {
     }
   };
 
-
   useEffect(() => {
     checkAdminStatus();
   }, []);
- // Search handling & Auto scroll functions
+
+  // বাইরে ক্লিক করলে সার্চ ড্রপডাউন বন্ধ করার জন্য
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Search handling & Auto scroll functions
   const filteredSuggestions = searchQuery.trim()
     ? members.filter((m) =>
         m.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -72,8 +85,9 @@ export default function Rin() {
     setIsDropdownOpen(false);
   };
 
-   const handleOnDragEnd = async (result) => {
+  const handleOnDragEnd = async (result) => {
     if (!result.destination) return;
+    if (result.destination.index === result.source.index) return;
 
     const items = Array.from(members);
     const [reorderedItem] = items.splice(result.source.index, 1);
@@ -111,7 +125,7 @@ export default function Rin() {
 
   // গণনা
   const calculateTotalAdai = (txList = []) => {
-    return txList.reduce((acc, curr) => acc + (Number(curr.joma) || null), null);
+    return txList.reduce((acc, curr) => acc + (Number(curr.joma) || 0), 0);
   };
 
   const calculateOboshisto = (asholVal, txList = []) => {
@@ -206,7 +220,9 @@ export default function Rin() {
     }
     setSubmitting(true);
     try {
-      const url = editingId ? `/api/rinmembers2/${editingId}` : "/api/rinmembers2";
+      const url = editingId
+        ? `/api/rinmembers2/${editingId}`
+        : "/api/rinmembers2";
       const method = editingId ? "PUT" : "POST";
 
       const res = await fetch(url, {
@@ -224,9 +240,11 @@ export default function Rin() {
 
       const data = await res.json();
       if (data.success) {
-        toast.success(editingId ? "update success" : "নতুন তথ্য সংরক্ষিত হয়েছে");
+        toast.success(
+          editingId ? "update success" : "নতুন তথ্য সংরক্ষিত হয়েছে"
+        );
         setIsModalOpen(false);
-              refetchAll();
+        refetchAll();
       } else {
         toast.error("ত্রুটি: " + data.error);
       }
@@ -238,44 +256,9 @@ export default function Rin() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 text-black pt-18">
-       <div className="fixed top-18 left-1/2 -translate-x-1/2 z-[1000] w-[200px] max-w-xs px-2 flex flex-col items-center">
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => {
-            setSearchQuery(e.target.value);
-            setIsDropdownOpen(true);
-          }}
-          onFocus={() => setIsDropdownOpen(true)}
-          placeholder="নাম দিয়ে সার্চ করুন..."
-          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center p-1"
-        />
-        {isDropdownOpen && filteredSuggestions.length > 0 && (
-          <div className="absolute left-0 right-0 mt-2 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 w-full">
-            {filteredSuggestions.map((m) => (
-              <div
-                key={m._id}
-                onClick={() => {
-                  setSearchQuery(m.name);
-                  scrollToMember(m._id);
-                }}
-                className="p-3 hover:bg-yellow-100 cursor-pointer font-semibold transition-colors flex justify-between items-center"
-              >
-                <span>{m.name}</span>
-                <span className="text-xs text-gray-500">স্ক্রোল করুন</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Header */}
-      <nav className="font-bold bg-yellow-500 text-center text-3xl md:text-4xl rounded-lg shadow-md mt-8 p-2 border-2 border-black">
-        <h1>ঋণ হিসাব</h1>
-      </nav>
-
-      <div className="text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
+    <div className="max-w-4xl mx-auto p-4 text-black pt-20">
+      {/* অবশিষ্ট ঋণ কার্ড */}
+      <div className="w-full text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
         <h1>
           অবশিষ্ট ঋণ:{" "}
           {loading ? (
@@ -286,9 +269,38 @@ export default function Rin() {
         </h1>
       </div>
 
-        {/* Dynamic Suggestion Dropdown */}
-       
-        
+      {/* সার্চ বার (অবশিষ্ট ঋণ কার্ডের ঠিক নিচে এবং সমান প্রস্থে) */}
+      <div ref={searchContainerRef} className="relative w-full mt-4 z-30">
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+            setIsDropdownOpen(true);
+          }}
+          onFocus={() => setIsDropdownOpen(true)}
+          placeholder="নাম দিয়ে সার্চ করুন..."
+          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg p-2.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
+        />
+        {isDropdownOpen && filteredSuggestions.length > 0 && (
+          <div className="absolute left-0 right-0 mt-1 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 z-40">
+            {filteredSuggestions.map((m) => (
+              <div
+                key={m._id}
+                onClick={() => {
+                  setSearchQuery(m.name);
+                  scrollToMember(m._id);
+                }}
+                className="p-3 hover:bg-yellow-100 cursor-pointer font-semibold transition-colors flex justify-between items-center"
+              >
+                <span>{m.name}</span>
+                <span className="text-xs text-gray-500">স্ক্রল করুন</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Add Button */}
       {isAdmin && (
         <div className="flex justify-center my-6">
@@ -304,7 +316,9 @@ export default function Rin() {
 
       {/* DragDropContext for hello-pangea/dnd */}
       {loading ? (
-        <div className="text-center py-10 font-bold text-lg">data loading...</div>
+        <div className="text-center py-10 font-bold text-lg">
+          data loading...
+        </div>
       ) : members.length === 0 ? (
         <div className="text-center py-10 text-gray-600 font-medium bg-white rounded-lg border-2 border-black shadow-sm p-4 mt-6">
           no data found
@@ -319,30 +333,38 @@ export default function Rin() {
                 className="space-y-8 mt-6"
               >
                 {members.map((member, index) => {
-                  const oboshisto = calculateOboshisto(member.ashol, member.transactions);
+                  const oboshisto = calculateOboshisto(
+                    member.ashol,
+                    member.transactions
+                  );
                   return (
                     <Draggable
-  key={member._id}
-  draggableId={`rin2-${member._id}`} // ১. draggableId ইউনিক করা হলো
-  index={index}
-  isDragDisabled={!isAdmin}
->
-  {(provided) => (
-    <div
-      ref={(el) => {
-        provided.innerRef(el); // DND Ref
-        memberRefs.current[member._id] = el; // Search Auto-scroll Ref
-      }}
-      {...provided.draggableProps}
-      className="w-full border-2 border-black bg-white rounded-lg overflow-x-auto shadow-md"
-    >
+                      key={member._id}
+                      draggableId={`rin2-${member._id}`}
+                      index={index}
+                      isDragDisabled={!isAdmin}
+                    >
+                      {(provided) => (
+                        <div
+                          ref={(el) => {
+                            provided.innerRef(el); // DND Ref
+                            if (el) memberRefs.current[member._id] = el; // Search Auto-scroll Ref
+                          }}
+                          {...provided.draggableProps}
+                          className="w-full border-2 border-black bg-white rounded-lg overflow-x-auto shadow-md transition-all duration-300"
+                        >
                           <table className="w-full text-black border-collapse">
                             <thead>
                               {/* Row 1: Name & Actions */}
                               <tr className="border-b-2 border-black bg-white">
-                                <th colSpan={3} className="border-b-2 border-black p-3 text-left">
+                                <th
+                                  colSpan={3}
+                                  className="border-b-2 border-black p-3 text-left"
+                                >
                                   <div className="flex justify-between items-center flex-wrap gap-2">
-                                    <span className="font-bold text-lg">নাম: {member.name}</span>
+                                    <span className="font-bold text-lg">
+                                      নাম: {member.name}
+                                    </span>
                                     {isAdmin && (
                                       <div className="flex gap-2">
                                         <button
@@ -352,7 +374,9 @@ export default function Rin() {
                                           Edit
                                         </button>
                                         <button
-                                          onClick={() => handleDelete(member._id)}
+                                          onClick={() =>
+                                            handleDelete(member._id)
+                                          }
                                           className="bg-red-500 hover:bg-red-600 text-white font-bold text-xs md:text-sm px-3 py-1 rounded-md border border-black cursor-pointer shadow-sm"
                                         >
                                           Delete
@@ -364,28 +388,49 @@ export default function Rin() {
                               </tr>
                               {/* Row 2: Ashol, Lab, Date */}
                               <tr className="border-b-2 border-black bg-white text-sm md:text-base">
-                                <th className="border-r-2 border-black p-2 w-1/3 text-center">আসল - {member.ashol}</th>
-                                <th className="border-r-2 border-black p-2 w-1/3 text-center">লাভ - {member.lab}</th>
-                                <th className="p-2 w-1/3 text-center">তারিখ - {member.date}</th>
+                                <th className="border-r-2 border-black p-2 w-1/3 text-center">
+                                  আসল - {member.ashol}
+                                </th>
+                                <th className="border-r-2 border-black p-2 w-1/3 text-center">
+                                  লাভ - {member.lab}
+                                </th>
+                                <th className="p-2 w-1/3 text-center">
+                                  তারিখ - {member.date}
+                                </th>
                               </tr>
                               {/* Row 3: Biboron */}
                               <tr className="border-b-2 border-black bg-white">
-                                <th colSpan={3} className="border-b-2 border-black p-3 text-left font-normal whitespace-pre-wrap">
-                                  <span className="font-bold">বিবরণ:</span> {member.biboron}
+                                <th
+                                  colSpan={3}
+                                  className="border-b-2 border-black p-3 text-left font-normal whitespace-pre-wrap"
+                                >
+                                  <span className="font-bold">বিবরণ:</span>{" "}
+                                  {member.biboron}
                                 </th>
                               </tr>
                               {/* Row 4: Transaction Headers */}
                               <tr className="border-b-2 border-black bg-gray-100 text-center text-sm md:text-base font-bold">
-                                <th className="border-r-2 border-black p-2 w-1/3">তারিখ</th>
-                                <th className="border-r-2 border-black p-2 w-1/3">আদায়</th>
+                                <th className="border-r-2 border-black p-2 w-1/3">
+                                  তারিখ
+                                </th>
+                                <th className="border-r-2 border-black p-2 w-1/3">
+                                  আদায়
+                                </th>
                                 <th className="p-2 w-1/3">comment</th>
                               </tr>
                             </thead>
                             <tbody>
                               {(member.transactions || []).map((tx, idx) => (
-                                <tr key={idx} className="text-center text-sm md:text-base border-b border-black">
-                                  <td className="border-r-2 border-black p-2">{tx.date}</td>
-                                  <td className="border-r-2 border-black p-2">{tx.joma}</td>
+                                <tr
+                                  key={idx}
+                                  className="text-center text-sm md:text-base border-b border-black"
+                                >
+                                  <td className="border-r-2 border-black p-2">
+                                    {tx.date}
+                                  </td>
+                                  <td className="border-r-2 border-black p-2">
+                                    {tx.joma}
+                                  </td>
                                   <td className="p-2 text-left md:text-center whitespace-pre-wrap">
                                     {tx.comments}
                                   </td>
@@ -399,7 +444,6 @@ export default function Rin() {
                                   className="border-t-2 border-black p-3 text-center bg-yellow-500 font-bold text-lg"
                                 >
                                   <div className="flex items-center justify-center gap-2">
-                                    {/* ড্র্যাগ গ্রিপ আইকনটি অবশিষ্ট এর বাম পাশে আনা হয়েছে */}
                                     {isAdmin && (
                                       <div
                                         {...provided.dragHandleProps}
@@ -459,8 +503,12 @@ export default function Rin() {
                   <label className="block font-bold mb-1">আসল:</label>
                   <input
                     type="number"
-                    value={ashol}
-                    onChange={(e) => setAshol(Number(e.target.value))}
+                    value={ashol ?? ""}
+                    onChange={(e) =>
+                      setAshol(
+                        e.target.value === "" ? null : Number(e.target.value)
+                      )
+                    }
                     className="w-full border-2 border-black p-2 rounded-md text-center"
                   />
                 </div>
@@ -468,8 +516,12 @@ export default function Rin() {
                   <label className="block font-bold mb-1">লাভ:</label>
                   <input
                     type="number"
-                    value={lab}
-                    onChange={(e) => setLab(Number(e.target.value))}
+                    value={lab ?? ""}
+                    onChange={(e) =>
+                      setLab(
+                        e.target.value === "" ? null : Number(e.target.value)
+                      )
+                    }
                     className="w-full border-2 border-black p-2 rounded-md text-center"
                   />
                 </div>
@@ -518,7 +570,11 @@ export default function Rin() {
                             placeholder="১/১০/২৬"
                             value={tx.date}
                             onChange={(e) =>
-                              handleTransactionChange(index, "date", e.target.value)
+                              handleTransactionChange(
+                                index,
+                                "date",
+                                e.target.value
+                              )
                             }
                             className="w-full p-1.5 border border-gray-400 rounded text-center"
                           />
@@ -526,12 +582,14 @@ export default function Rin() {
                         <td className="border-r border-black p-1">
                           <input
                             type="number"
-                            value={tx.joma}
+                            value={tx.joma ?? ""}
                             onChange={(e) =>
                               handleTransactionChange(
                                 index,
                                 "joma",
-                                Number(e.target.value)
+                                e.target.value === ""
+                                  ? null
+                                  : Number(e.target.value)
                               )
                             }
                             className="w-full p-1.5 border border-gray-400 rounded text-center"
