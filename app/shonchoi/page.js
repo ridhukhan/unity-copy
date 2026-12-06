@@ -260,7 +260,7 @@ export default function Shonchoi() {
   return (
     <div className="max-w-4xl mx-auto p-4 text-black pt-20">
       {/* মোট জমা কার্ড */}
-      <div className="w-full text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
+      <div className="w-full text-center  text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
         <h1>
           মোট জমা:{" "}
           {loading ? (
