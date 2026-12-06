@@ -24,9 +24,11 @@ export default function Shonchoi3() {
     { date: "", joma: null, uttolon: null, comments: "" },
   ]);
 
+  // Search and Scroll State/Ref
   const [searchQuery, setSearchQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const memberRefs = useRef({});
+  const searchContainerRef = useRef(null);
 
   const checkAdminStatus = async () => {
     try {
@@ -40,6 +42,20 @@ export default function Shonchoi3() {
 
   useEffect(() => {
     checkAdminStatus();
+  }, []);
+
+  // বাইরে ক্লিক করলে সার্চ ড্রপডাউন বন্ধ করার জন্য
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const filteredSuggestions = searchQuery.trim()
@@ -91,7 +107,7 @@ export default function Shonchoi3() {
 
       if (data.success) {
         toast.success("ক্রম পরিবর্তন করা হয়েছে");
- refetchAll();
+        refetchAll();
       } else {
         toast.error("ক্রম আপডেট করতে সমস্যা হয়েছে: " + (data.error || ""));
         if (refetchAll) refetchAll(); // ব্যাকএন্ডে ফেইল করলে আগের ডাটা ফেরত আনবে
@@ -101,7 +117,6 @@ export default function Shonchoi3() {
       if (refetchAll) refetchAll();
     }
   };
-
 
   const handleOpenAddModal = () => {
     if (!isAdmin) {
@@ -216,7 +231,9 @@ export default function Shonchoi3() {
 
       const data = await res.json();
       if (data.success) {
-        toast.success(editingId ? "Update success" : "নতুন মেম্বার যুক্ত হয়েছে!");
+        toast.success(
+          editingId ? "Update success" : "নতুন মেম্বার যুক্ত হয়েছে!"
+        );
         setIsModalOpen(false);
         refetchAll();
       } else {
@@ -231,9 +248,21 @@ export default function Shonchoi3() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 text-black pt-24">
-      {/* EXACT SEARCH BAR CONTAINER */}
-      <div className="fixed top-18 left-1/2 -translate-x-1/2 z-[1000] w-[200px] max-w-xs px-2 flex flex-col items-center">
+    <div className="max-w-4xl mx-auto p-4 text-black pt-20">
+      {/* Grand Total Bar */}
+      <div className="w-full text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
+        <h1>
+          মোট জমা:{" "}
+          {loading ? (
+            <span className="text-gray-500">Checking...</span>
+          ) : (
+            `${calculateGrandTotal()} ৳`
+          )}
+        </h1>
+      </div>
+
+      {/* সার্চ বার (মোট জমা কার্ডের ঠিক নিচে এবং সমান প্রস্থে) */}
+      <div ref={searchContainerRef} className="relative w-full mt-4 z-30">
         <input
           type="text"
           value={searchQuery}
@@ -243,10 +272,10 @@ export default function Shonchoi3() {
           }}
           onFocus={() => setIsDropdownOpen(true)}
           placeholder="নাম দিয়ে সার্চ করুন..."
-          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center p-1"
+          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg p-2.5 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
         />
         {isDropdownOpen && filteredSuggestions.length > 0 && (
-          <div className="absolute left-0 right-0 mt-2 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 w-full">
+          <div className="absolute left-0 right-0 mt-1 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 z-40">
             {filteredSuggestions.map((m) => (
               <div
                 key={m._id}
@@ -262,23 +291,6 @@ export default function Shonchoi3() {
             ))}
           </div>
         )}
-      </div>
-
-      {/* Main Header */}
-      <nav className="font-bold bg-yellow-500 text-center text-3xl md:text-4xl rounded-lg shadow-md p-2 border-2 border-black mt-2">
-        <h1>সঞ্চয় হিসাব</h1>
-      </nav>
-
-      {/* Grand Total Bar */}
-      <div className="text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
-        <h1>
-          মোট জমা:{" "}
-          {loading ? (
-            <span className="text-gray-500">Checking...</span>
-          ) : (
-            `${calculateGrandTotal()} ৳`
-          )}
-        </h1>
       </div>
 
       {/* Add Member Button */}
@@ -327,10 +339,10 @@ export default function Shonchoi3() {
                         <div
                           ref={(el) => {
                             provided.innerRef(el);
-                            memberRefs.current[member._id] = el;
+                            if (el) memberRefs.current[member._id] = el;
                           }}
                           {...provided.draggableProps}
-                          className="w-full border-2 border-black bg-white rounded-lg overflow-x-auto shadow-md"
+                          className="w-full border-2 border-black bg-white rounded-lg overflow-x-auto shadow-md transition-all duration-300"
                         >
                           <table className="w-full border-collapse">
                             <thead>
