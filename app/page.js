@@ -16,8 +16,6 @@ export default function HOME() {
 
   const [directors, setDirectors] = useState([
     { id: 1, name: "পরিচালক ১", image: "https://placehold.co/150" },
-    { id: 2, name: "পরিচালক ২", image: "https://placehold.co/150" },
-    { id: 3, name: "পরিচালক ৩", image: "https://placehold.co/150" },
   ])
 
   const [partners, setPartners] = useState([
@@ -194,7 +192,7 @@ export default function HOME() {
             ত্রি-শক্তি ফাউন্ডেশন
           </h1>
         </div>
-        <h3 className="text-cyan-400 text-sm md:text-base font-semibold">(একটি ধর্মীয় সেবামূলক সংগঠন)</h3>
+        <h3 className="text-cyan-400 text-sm md:text-base font-semibold">(একটি হিন্দু ধর্মীয় সেবামূলক সংগঠন)</h3>
         <p className="text-slate-400 text-xs md:text-sm mt-1">প্রতিষ্ঠাকাল-১/৮/২৬ ইং</p>
         <p className="text-slate-400 text-xs md:text-sm mt-1">চরকিং, হাতিয়া, নোয়াখালী।</p>
               
