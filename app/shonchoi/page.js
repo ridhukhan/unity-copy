@@ -239,7 +239,21 @@ if (refetchAll) refetchAll();
 
   return (
     <div className="max-w-4xl mx-auto p-4 text-black pt-20">
-       <div className="fixed top-18 left-1/2 -translate-x-1/2 z-[1000] w-[150px] max-w-xs px-2 flex flex-col items-center">
+       
+      
+
+      <div className="text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
+        <h1>
+          মোট জমা:{" "}
+          {loading ? (
+            <span className="text-gray-500">checking...</span>
+          ) : (
+            `${calculateGrandTotal()} `
+          )}
+        </h1>
+      </div>
+
+    <div className="fixed top-18 left-1/2 -translate-x-1/2 z-[1000] w-[150px] max-w-xs px-2 flex flex-col items-center">
       <input
         type="text"
         value={searchQuery}
@@ -269,22 +283,6 @@ if (refetchAll) refetchAll();
           </div>
         )}
       </div>
-      <nav className="font-bold bg-yellow-500 text-center text-3xl md:text-4xl rounded-lg shadow-md mt-10 p-2 border-2 border-black">
-        <h1>সঞ্চয় হিসাব</h1>
-      </nav>
-
-      <div className="text-center mt-4 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
-        <h1>
-          মোট জমা:{" "}
-          {loading ? (
-            <span className="text-gray-500">checking...</span>
-          ) : (
-            `${calculateGrandTotal()} `
-          )}
-        </h1>
-      </div>
-
-    
         
 
       {isAdmin && (
