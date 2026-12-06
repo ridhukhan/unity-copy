@@ -258,7 +258,7 @@ export default function Shonchoi() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 text-black pt-20">
+    <div className="max-w-4xl mx-auto p-4 text-black pt-10">
       {/* মোট জমা কার্ড */}
       <div className="w-full text-center  text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
         <h1>
@@ -272,7 +272,7 @@ export default function Shonchoi() {
       </div>
 
       {/* সার্চ বার (মোট জমা এর ঠিক নিচে এবং সমান প্রস্থে) */}
-      <div ref={searchContainerRef} className="relative w-full mt-4 z-30">
+      <div ref={searchContainerRef} className="relative w-full mt-1 z-30">
         <input
           type="text"
           value={searchQuery}
