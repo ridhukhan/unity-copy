@@ -12,7 +12,6 @@ export default function HOME() {
 
   const [founders, setFounders] = useState([
     { id: 1, name: "প্রতিষ্ঠাতা ১", image: "https://res.cloudinary.com/dfzaefrkt/image/upload/v1789045133/wnswdw6oh5swnksgmmgm.jpg" },
-    { id: 2, name: "প্রতিষ্ঠাতা ২", image: "https://res.cloudinary.com/dfzaefrkt/image/upload/v1789045888/hkrrqpywevhj56vvfvdy.jpg" },
   ])
 
   const [directors, setDirectors] = useState([
@@ -187,16 +186,18 @@ export default function HOME() {
       <header className="bg-slate-800 border-b border-slate-700 shadow-lg py-6 text-center px-4">
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-2">
           <img
-            src="https://res.cloudinary.com/dfzaefrkt/image/upload/v1787029233/WhatsApp_Image_2026-08-18_at_10.56.30_AM_s2jtbp.jpg"
+            src="https://res.cloudinary.com/dfzaefrkt/image/upload/v1796556200/WhatsApp_Image_2026-12-06_at_5.22.38_PM_qhn7th.jpg"
             alt="Logo"
             className="rounded-full h-16 w-16 object-cover border-2 border-cyan-600 shadow-md"
           />
           <h1 className="font-extrabold text-2xl md:text-4xl text-amber-400 tracking-wide">
-            রাধা-কৃষ্ণ সেবা সংঘ
+            ত্রি-শক্তি ফাউন্ডেশন
           </h1>
         </div>
         <h3 className="text-cyan-400 text-sm md:text-base font-semibold">(একটি ধর্মীয় সেবামূলক সংগঠন)</h3>
-        <p className="text-slate-400 text-xs md:text-sm mt-1">প্রতিষ্ঠাকাল - ২১/০৫/২০০৭</p>
+        <p className="text-slate-400 text-xs md:text-sm mt-1">প্রতিষ্ঠাকাল-১/৮/২৬ ইং</p>
+        <p className="text-slate-400 text-xs md:text-sm mt-1">চরকিং, হাতিয়া, নোয়াখালী।</p>
+              
       </header>
 
       {/* Main Content */}
