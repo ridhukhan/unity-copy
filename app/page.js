@@ -12,10 +12,15 @@ export default function HOME() {
 
   const [founders, setFounders] = useState([
     { id: 1, name: "প্রতিষ্ঠাতা ১", image: "https://res.cloudinary.com/dfzaefrkt/image/upload/v1789045133/wnswdw6oh5swnksgmmgm.jpg" },
+    { id: 2, name: "প্রতিষ্ঠাতা 2", image: "https://res.cloudinary.com/dfzaefrkt/image/upload/v1789045866/r2ibsrd1aicuhy9t3wmy.jpg" },
+    
   ])
 
   const [directors, setDirectors] = useState([
     { id: 1, name: "পরিচালক ১", image: "https://placehold.co/150" },
+    { id: 2, name: "পরিচালক 2", image: "https://placehold.co/150" },
+    { id: 3, name: "পরিচালক 3", image: "https://placehold.co/150" },
+    
   ])
 
   const [partners, setPartners] = useState([
@@ -193,7 +198,7 @@ export default function HOME() {
           </h1>
         </div>
         <h3 className="text-cyan-400 text-sm md:text-base font-semibold">(একটি হিন্দু ধর্মীয় সেবামূলক সংগঠন)</h3>
-        <p className="text-slate-400 text-xs md:text-sm mt-1">প্রতিষ্ঠাকাল-১/৮/২৬ ইং</p>
+        <p className="text-slate-400 text-xs md:text-sm mt-1">প্রতিষ্ঠাকাল-১/৮/২০০৭ ইং</p>
         <p className="text-slate-400 text-xs md:text-sm mt-1">চরকিং, হাতিয়া, নোয়াখালী।</p>
               
       </header>
