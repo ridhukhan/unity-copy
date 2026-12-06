@@ -8,7 +8,7 @@ export default function HOME() {
   const [loading, setLoading] = useState(false)
 
   const CLOUD_NAME = "dfzaefrkt"
-  const UPLOAD_PRESET = "radakrishna"
+  const UPLOAD_PRESET = "radhakrishnacopy"
 
   const [founders, setFounders] = useState([
     { id: 1, name: "প্রতিষ্ঠাতা ১", image: "https://placehold.co/150" },
