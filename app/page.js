@@ -198,7 +198,7 @@ export default function HOME() {
           </h1>
         </div>
         <h3 className="text-cyan-400 text-sm md:text-base font-semibold">(একটি হিন্দু ধর্মীয় সেবামূলক সংগঠন)</h3>
-        <p className="text-slate-400 text-xs md:text-sm mt-1">প্রতিষ্ঠাকাল-২১/৫/২০০৭ ইং</p>
+        <p className="text-slate-400 text-xs md:text-sm mt-1">প্রতিষ্ঠাকাল-২১/০৫/২০০৭ ইং</p>
         <p className="text-slate-400 text-xs md:text-sm mt-1">চরকিং, হাতিয়া, নোয়াখালী।</p>
               
       </header>
