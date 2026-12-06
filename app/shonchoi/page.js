@@ -253,7 +253,7 @@ if (refetchAll) refetchAll();
         </h1>
       </div>
 
-    <div className="fixed top-18 left-1/2 -translate-x-1/2 z-[1000] w-[150px] max-w-xs px-6 flex flex-col items-center">
+    <div className="fixed top-18 left-1/2 -translate-x-1/2 z-[1000] w-[450px] max-w-xs px-6 flex flex-col items-center">
       <input
         type="text"
         value={searchQuery}
