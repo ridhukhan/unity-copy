@@ -337,70 +337,70 @@ export default function HOME() {
           </div>
         </section>
 
-        {/* ৪. নির্মাতা (Developer Card) */}
-        <section className="pt-4">
-          <div className="max-w-xl mx-auto bg-gradient-to-br from-slate-800 via-slate-800/95 to-slate-900 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl hover:shadow-cyan-500/15 hover:border-cyan-500/40 transition-all duration-300">
-            <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-              {/* Rounded Profile Image */}
-              <div className="relative shrink-0 group">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-blue-500 to-amber-400 shadow-lg group-hover:scale-105 transition-transform duration-300">
+        {/* ৪. নির্মাতা (YouTube Cover Style Banner) */}
+        <section className="pt-2">
+          <div className="max-w-3xl mx-auto bg-gradient-to-r from-slate-800 via-slate-800/95 to-slate-900 border border-slate-700/90 rounded-2xl px-5 py-4 sm:px-8 sm:py-5 shadow-2xl hover:shadow-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300">
+            <div className="flex flex-row items-center justify-between gap-4 sm:gap-8">
+              
+              {/* Left: Large Rounded Picture + নিচে নির্মাতা */}
+              <div className="flex flex-col items-center shrink-0 group">
+                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-blue-500 to-amber-400 shadow-xl group-hover:scale-105 transition-transform duration-300">
                   <img
                     src="https://res.cloudinary.com/dfzaefrkt/image/upload/v1796643430/WhatsApp_Image_2026-12-07_at_5.36.30_PM_bcpiz8.jpg"
                     alt="Riyad Khan"
                     className="w-full h-full rounded-full object-cover border-2 border-slate-900"
                   />
                 </div>
-              </div>
-
-              {/* Info & Social Contacts */}
-              <div className="flex-1 space-y-2">
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-amber-400 tracking-wide">
+                <span className="mt-2 text-base sm:text-lg font-extrabold text-amber-400 tracking-wider">
                   নির্মাতা
-                </h2>
-                <p className="text-lg sm:text-xl font-bold text-white tracking-wide">
-                  Riyad Khan
-                </p>
-
-                <div className="pt-2">
-                  <p className="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-2.5">
-                    Contact Us
-                  </p>
-                  <div className="flex items-center justify-center sm:justify-start gap-4">
-                    {/* Facebook */}
-                    <a
-                      href="https://www.facebook.com/share/1NHaAaxodp/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Facebook"
-                      className="w-10 h-10 rounded-full bg-slate-900/90 border border-slate-700 flex items-center justify-center shadow-md hover:scale-110 hover:-translate-y-1 hover:border-[#1877F2] hover:shadow-[#1877F2]/30 transition-all duration-300"
-                    >
-                      <FaFacebook className="text-xl text-[#1877F2]" />
-                    </a>
-
-                    {/* Instagram */}
-                    <a
-                      href="https://instagram.com/ridhu_khan1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Instagram"
-                      className="w-10 h-10 rounded-full bg-slate-900/90 border border-slate-700 flex items-center justify-center shadow-md hover:scale-110 hover:-translate-y-1 hover:border-[#E4405F] hover:shadow-[#E4405F]/30 transition-all duration-300"
-                    >
-                      <FaInstagram className="text-xl text-[#E4405F]" />
-                    </a>
-
-                    {/* WhatsApp */}
-                    <a
-                      href="https://wa.me/8801621379527"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="WhatsApp: 01621379527"
-                      className="w-10 h-10 rounded-full bg-slate-900/90 border border-slate-700 flex items-center justify-center shadow-md hover:scale-110 hover:-translate-y-1 hover:border-[#25D366] hover:shadow-[#25D366]/30 transition-all duration-300"
-                    >
-                      <FaWhatsapp className="text-xl text-[#25D366]" />
-                    </a>
-                  </div>
-                </div>
+                </span>
               </div>
+
+              {/* Right: Large Name + Large Icons + নিচে Contact Us */}
+              <div className="flex-1 flex flex-col items-center sm:items-end justify-center text-center sm:text-right">
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-wide mb-3 sm:mb-4">
+                  Riyad Khan
+                </h2>
+
+                {/* Large Social Icons */}
+                <div className="flex items-center gap-4 sm:gap-5 mb-2.5">
+                  <a
+                    href="https://www.facebook.com/share/1NHaAaxodp/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Facebook"
+                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900/90 border border-slate-700 flex items-center justify-center shadow-lg hover:scale-110 hover:-translate-y-1 hover:border-[#1877F2] hover:shadow-[#1877F2]/40 transition-all duration-300"
+                  >
+                    <FaFacebook className="text-2xl sm:text-3xl text-[#1877F2]" />
+                  </a>
+
+                  <a
+                    href="https://instagram.com/ridhu_khan1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Instagram"
+                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900/90 border border-slate-700 flex items-center justify-center shadow-lg hover:scale-110 hover:-translate-y-1 hover:border-[#E4405F] hover:shadow-[#E4405F]/40 transition-all duration-300"
+                  >
+                    <FaInstagram className="text-2xl sm:text-3xl text-[#E4405F]" />
+                  </a>
+
+                  <a
+                    href="https://wa.me/8801621379527"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="WhatsApp: 01621379527"
+                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-900/90 border border-slate-700 flex items-center justify-center shadow-lg hover:scale-110 hover:-translate-y-1 hover:border-[#25D366] hover:shadow-[#25D366]/40 transition-all duration-300"
+                  >
+                    <FaWhatsapp className="text-2xl sm:text-3xl text-[#25D366]" />
+                  </a>
+                </div>
+
+                {/* Contact Us নিচে */}
+                <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan-400 font-bold">
+                  Contact Us
+                </p>
+              </div>
+
             </div>
           </div>
         </section>
