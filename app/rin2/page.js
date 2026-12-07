@@ -270,7 +270,7 @@ export default function Rin() {
       </div>
 
       {/* সার্চ বার (অবশিষ্ট ঋণ কার্ডের ঠিক নিচে এবং সমান প্রস্থে) */}
-      <div ref={searchContainerRef} className="relative w-full mt-1 z-30">
+      <div ref={searchContainerRef} className="fixed top-[132px] left-1/2 -translate-x-1/2 z-[1000] w-full max-w-4xl px-4">
         <input
           type="text"
           value={searchQuery}
