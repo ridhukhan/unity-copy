@@ -333,7 +333,7 @@ export default function Shonchoi() {
               <div
                 {...provided.droppableProps}
                 ref={provided.innerRef}
-                className="space-y-8 mt-6"
+                className="space-y-8 mt-2"
               >
                 {members.map((member, index) => {
                   const currentTotal = calculateMemberTotal(
