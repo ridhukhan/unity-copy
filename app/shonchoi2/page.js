@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { useAppData } from "@/context/DataContext";
+import { FaSearch, FaPlus, FaTimes } from "react-icons/fa";
 
 export default function Shonchoi2() {
   const {
@@ -16,7 +17,6 @@ export default function Shonchoi2() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-
   const [editingId, setEditingId] = useState(null);
 
   const [name, setName] = useState("");
@@ -27,9 +27,11 @@ export default function Shonchoi2() {
 
   // Search and Scroll State/Ref
   const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const memberRefs = useRef({});
   const searchContainerRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   const checkAdminStatus = async () => {
     try {
@@ -45,7 +47,14 @@ export default function Shonchoi2() {
     checkAdminStatus();
   }, []);
 
-  // বাইরে ক্লিক করলে সার্চ ড্রপডাউন বন্ধ করার জন্য
+  // সার্চ বক্স ওপেন হলে অটো ফোকাস করার জন্য
+  useEffect(() => {
+    if (isSearchOpen && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [isSearchOpen]);
+
+  // বাইরে ক্লিক করলে সার্চ বক্স ও ড্রপডাউন বন্ধ করার জন্য
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -53,11 +62,14 @@ export default function Shonchoi2() {
         !searchContainerRef.current.contains(event.target)
       ) {
         setIsDropdownOpen(false);
+        if (!searchQuery.trim()) {
+          setIsSearchOpen(false);
+        }
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [searchQuery]);
 
   // Search handling & Auto scroll functions
   const filteredSuggestions = searchQuery.trim()
@@ -112,7 +124,7 @@ export default function Shonchoi2() {
         refetchAll();
       } else {
         toast.error("ক্রম আপডেট করতে সমস্যা হয়েছে: " + (data.error || ""));
-        if (refetchAll) refetchAll(); // ব্যাকএন্ডে ফেইল করলে আগের ডাটা ফেরত আনবে
+        if (refetchAll) refetchAll();
       }
     } catch (err) {
       toast.error("সার্ভার সমস্যা!");
@@ -259,65 +271,102 @@ export default function Shonchoi2() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 text-black pt-17">
-      {/* ফিক্সড সার্চ বার (মোট জমা কার্ডের উপরে এবং সমান প্রস্থে) */}
+      {/* ফিক্সড সার্চ আইকন ও এক্সপ্যান্ডেবল সার্চ ইনপুট (+ আইকনের উপরে, z-index 1000) */}
       <div
         ref={searchContainerRef}
-        className="fixed top-17 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-4xl px-4"
+        className="fixed top-17 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-4xl px-4 flex justify-end pointer-events-none"
       >
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => {
-            setSearchQuery(e.target.value);
-            setIsDropdownOpen(true);
-          }}
-          onFocus={() => setIsDropdownOpen(true)}
-          placeholder="নাম দিয়ে সার্চ করুন..."
-          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg p-1.5 shadow-md focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
-        />
-        {isDropdownOpen && filteredSuggestions.length > 0 && (
-          <div className="mt-1 bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 w-full">
-            {filteredSuggestions.map((m) => (
-              <div
-                key={m._id}
-                onClick={() => {
-                  setSearchQuery(m.name);
-                  scrollToMember(m._id);
+        <div className="relative pointer-events-auto flex items-center justify-end">
+          {isSearchOpen ? (
+            <div className="flex items-center bg-white border-2 border-black rounded-full shadow-lg px-3 py-1.5 w-72 sm:w-80 transition-all duration-200">
+              <FaSearch className="text-gray-600 mr-2 shrink-0 text-sm" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsDropdownOpen(true);
                 }}
-                className="p-3 hover:bg-yellow-100 cursor-pointer font-semibold transition-colors flex justify-between items-center"
+                onFocus={() => setIsDropdownOpen(true)}
+                placeholder="নাম দিয়ে সার্চ করুন..."
+                className="w-full bg-transparent font-bold text-black focus:outline-none text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setIsDropdownOpen(false);
+                  setIsSearchOpen(false);
+                }}
+                className="ml-2 text-gray-600 hover:text-red-600 cursor-pointer p-1"
+                title="বন্ধ করুন"
               >
-                <span>{m.name}</span>
-                <span className="text-xs text-gray-500">স্ক্রল করুন</span>
-              </div>
-            ))}
-          </div>
+                <FaTimes className="text-sm" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setIsSearchOpen(true);
+                setIsDropdownOpen(true);
+              }}
+              className="bg-yellow-500 hover:bg-yellow-600 text-black w-11 h-11 rounded-full border-2 border-black flex items-center justify-center shadow-md cursor-pointer transition-transform hover:scale-105"
+              title="সার্চ করুন"
+            >
+              <FaSearch className="text-lg" />
+            </button>
+          )}
+
+          {/* সার্চ সাজেশন ড্রপডাউন */}
+          {isSearchOpen && isDropdownOpen && filteredSuggestions.length > 0 && (
+            <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200">
+              {filteredSuggestions.map((m) => (
+                <div
+                  key={m._id}
+                  onClick={() => {
+                    setSearchQuery(m.name);
+                    scrollToMember(m._id);
+                  }}
+                  className="p-3 hover:bg-yellow-100 cursor-pointer font-semibold transition-colors flex justify-between items-center text-sm"
+                >
+                  <span>{m.name}</span>
+                  <span className="text-xs text-gray-500">স্ক্রল করুন</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* টপ সেকশন: বাম পাশে 'মোট জমা' কার্ড এবং ডান পাশে সার্চ আইকনের ঠিক নিচে '+' আইকন */}
+      <div className="flex items-center justify-between gap-3 mt-12">
+        {/* বাম পাশে মোট জমা */}
+        <div className="flex-1 text-left px-4 py-3 text-lg sm:text-xl md:text-2xl font-bold bg-yellow-500 rounded-lg border-2 border-black shadow-sm">
+          <h1>
+            মোট জমা:{" "}
+            {loading ? (
+              <span className="text-gray-600 text-base">checking...</span>
+            ) : (
+              `${calculateGrandTotal()}`
+            )}
+          </h1>
+        </div>
+
+        {/* ডান পাশে সার্চ আইকনের ঠিক নিচে + বাটন */}
+        {isAdmin && (
+          <button
+            onClick={handleOpenAddModal}
+            className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-black flex items-center justify-center shadow-md cursor-pointer transition-transform hover:scale-105 shrink-0"
+            title="add new member"
+          >
+            <FaPlus className="text-lg sm:text-xl" />
+          </button>
         )}
       </div>
 
-      {/* মোট জমা কার্ড */}
-      <div className="w-full text-center mt-12 text-xl md:text-2xl font-bold bg-yellow-500 p-3 rounded-lg border-2 border-black shadow-sm">
-        <h1>
-          মোট জমা:{" "}
-          {loading ? (
-            <span className="text-gray-500">checking...</span>
-          ) : (
-            `${calculateGrandTotal()} `
-          )}
-        </h1>
-      </div>
-
-      {isAdmin && (
-        <div className="flex justify-center my-6">
-          <button
-            onClick={handleOpenAddModal}
-            className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold text-3xl w-14 h-14 rounded-full border-2 border-black flex items-center justify-center shadow-md cursor-pointer transition-transform hover:scale-105"
-            title="add new member"
-          >
-            +
-          </button>
-        </div>
-      )}
-
+      {/* Main List */}
       {loading ? (
         <div className="text-center py-10 font-bold text-lg">
           data loading plz wait ...
