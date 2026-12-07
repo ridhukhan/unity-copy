@@ -91,6 +91,7 @@ export default function Rin() {
 
   const handleOnDragEnd = async (result) => {
     if (!result.destination) return;
+    if (result.destination.index === result.source.index) return;
 
     const items = Array.from(members);
     const [reorderedItem] = items.splice(result.source.index, 1);
@@ -256,20 +257,11 @@ export default function Rin() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 text-black pt-17">
-      {/* অবশিষ্ট ঋণ কার্ড */}
-      <div className="w-full text-center mt-1 text-xl md:text-2xl font-bold bg-yellow-500 p-3 rounded-lg border-2 border-black shadow-sm">
-        <h1>
-          অবশিষ্ট ঋণ:{" "}
-          {loading ? (
-            <span className="text-gray-500">loading...</span>
-          ) : (
-            `${calculateGrandOboshisto()} `
-          )}
-        </h1>
-      </div>
-
-      {/* সার্চ বার (অবশিষ্ট ঋণ কার্ডের ঠিক নিচে এবং সমান প্রস্থে) */}
-      <div ref={searchContainerRef} className="fixed top-[132px] left-1/2 -translate-x-1/2 z-[1000] w-full max-w-4xl px-4">
+      {/* ফিক্সড সার্চ বার (অবশিষ্ট ঋণ কার্ডের উপরে এবং সমান প্রস্থে) */}
+      <div
+        ref={searchContainerRef}
+        className="fixed top-17 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-4xl px-4"
+      >
         <input
           type="text"
           value={searchQuery}
@@ -279,10 +271,10 @@ export default function Rin() {
           }}
           onFocus={() => setIsDropdownOpen(true)}
           placeholder="নাম দিয়ে সার্চ করুন..."
-          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg  shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
+          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg p-1.5 shadow-md focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
         />
         {isDropdownOpen && filteredSuggestions.length > 0 && (
-          <div className="absolute left-0 right-0 mt-1 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 z-40">
+          <div className="mt-1 bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 w-full">
             {filteredSuggestions.map((m) => (
               <div
                 key={m._id}
@@ -293,11 +285,23 @@ export default function Rin() {
                 className="p-3 hover:bg-yellow-100 cursor-pointer font-semibold transition-colors flex justify-between items-center"
               >
                 <span>{m.name}</span>
-                <span className="text-xs text-gray-500">স্ক্রোল করুন</span>
+                <span className="text-xs text-gray-500">স্ক্রল করুন</span>
               </div>
             ))}
           </div>
         )}
+      </div>
+
+      {/* অবশিষ্ট ঋণ কার্ড */}
+      <div className="w-full text-center mt-12 text-xl md:text-2xl font-bold bg-yellow-500 p-3 rounded-lg border-2 border-black shadow-sm">
+        <h1>
+          অবশিষ্ট ঋণ:{" "}
+          {loading ? (
+            <span className="text-gray-500">loading...</span>
+          ) : (
+            `${calculateGrandOboshisto()} `
+          )}
+        </h1>
       </div>
 
       {/* Add Button */}
@@ -345,10 +349,10 @@ export default function Rin() {
                         <div
                           ref={(el) => {
                             provided.innerRef(el); // DND Ref
-                            memberRefs.current[member._id] = el; // Search Auto-scroll Ref
+                            if (el) memberRefs.current[member._id] = el; // Search Auto-scroll Ref
                           }}
                           {...provided.draggableProps}
-                          className="w-full border-2 border-black bg-white rounded-lg overflow-x-auto shadow-md"
+                          className="w-full border-2 border-black bg-white rounded-lg overflow-x-auto shadow-md transition-all duration-300"
                         >
                           <table className="w-full text-black border-collapse">
                             <thead>
@@ -502,8 +506,12 @@ export default function Rin() {
                   <label className="block font-bold mb-1">আসল:</label>
                   <input
                     type="number"
-                    value={ashol}
-                    onChange={(e) => setAshol(Number(e.target.value))}
+                    value={ashol ?? ""}
+                    onChange={(e) =>
+                      setAshol(
+                        e.target.value === "" ? null : Number(e.target.value)
+                      )
+                    }
                     className="w-full border-2 border-black p-2 rounded-md text-center"
                   />
                 </div>
@@ -511,8 +519,12 @@ export default function Rin() {
                   <label className="block font-bold mb-1">লাভ:</label>
                   <input
                     type="number"
-                    value={lab}
-                    onChange={(e) => setLab(Number(e.target.value))}
+                    value={lab ?? ""}
+                    onChange={(e) =>
+                      setLab(
+                        e.target.value === "" ? null : Number(e.target.value)
+                      )
+                    }
                     className="w-full border-2 border-black p-2 rounded-md text-center"
                   />
                 </div>
@@ -573,12 +585,14 @@ export default function Rin() {
                         <td className="border-r border-black p-1">
                           <input
                             type="number"
-                            value={tx.joma}
+                            value={tx.joma ?? ""}
                             onChange={(e) =>
                               handleTransactionChange(
                                 index,
                                 "joma",
-                                Number(e.target.value)
+                                e.target.value === ""
+                                  ? null
+                                  : Number(e.target.value)
                               )
                             }
                             className="w-full p-1.5 border border-gray-400 rounded text-center"
