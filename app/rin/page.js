@@ -311,7 +311,7 @@ export default function Rin() {
 
       {/* Add Button */}
       {isAdmin && (
-        <div className="flex justify-center my-6">
+        <div className="flex justify-center my-2">
           <button
             onClick={handleOpenAddModal}
             className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold text-3xl w-14 h-14 rounded-full border-2 border-black flex items-center justify-center shadow-md cursor-pointer transition-transform hover:scale-105"
@@ -336,7 +336,7 @@ export default function Rin() {
               <div
                 {...provided.droppableProps}
                 ref={provided.innerRef}
-                className="space-y-8 mt-6"
+                className="space-y-8 mt-2"
               >
                 {members.map((member, index) => {
                   const oboshisto = calculateOboshisto(
