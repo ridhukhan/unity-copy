@@ -323,7 +323,7 @@ export default function Shonchoi() {
           data loading plz wait ...
         </div>
       ) : members.length === 0 ? (
-        <div className="text-center py-10 text-gray-600 font-medium bg-white rounded-lg border-2 border-black shadow-sm p-4 mt-1">
+        <div className="text-center py-10 text-gray-600 font-medium bg-white rounded-lg border-2 border-black shadow-sm p-4 ">
           No User found
         </div>
       ) : (
