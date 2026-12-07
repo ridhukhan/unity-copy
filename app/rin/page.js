@@ -263,7 +263,7 @@ export default function Rin() {
   return (
     <div className="max-w-4xl mx-auto p-4 text-black pt-17">
       {/* অবশিষ্ট ঋণ কার্ড */}
-      <div className="w-full text-center mt-1 text-xl md:text-2xl font-bold bg-white p-3 rounded-lg border-2 border-black shadow-sm">
+      <div className="w-full text-center mt-1 text-xl md:text-2xl font-bold bg-yellow-500 p-3 rounded-lg border-2 border-black shadow-sm">
         <h1>
           অবশিষ্ট ঋণ:{" "}
           {loading ? (
