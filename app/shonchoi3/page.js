@@ -249,20 +249,11 @@ export default function Shonchoi3() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 text-black pt-17">
-      {/* Grand Total Bar */}
-      <div className="w-full text-center mt-1 text-xl md:text-2xl font-bold bg-yellow-500 p-3 rounded-lg border-2 border-black shadow-sm">
-        <h1>
-          মোট জমা:{" "}
-          {loading ? (
-            <span className="text-gray-500">Checking...</span>
-          ) : (
-            `${calculateGrandTotal()} `
-          )}
-        </h1>
-      </div>
-
-      {/* সার্চ বার (মোট জমা কার্ডের ঠিক নিচে এবং সমান প্রস্থে) */}
-      <div ref={searchContainerRef} className="fixed top-[132px] left-1/2 -translate-x-1/2 z-[1000] w-full max-w-4xl px-4">
+      {/* ফিক্সড সার্চ বার (মোট জমা কার্ডের উপরে এবং সমান প্রস্থে) */}
+      <div
+        ref={searchContainerRef}
+        className="fixed top-17 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-4xl px-4"
+      >
         <input
           type="text"
           value={searchQuery}
@@ -272,10 +263,10 @@ export default function Shonchoi3() {
           }}
           onFocus={() => setIsDropdownOpen(true)}
           placeholder="নাম দিয়ে সার্চ করুন..."
-          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg  shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
+          className="w-full border-2 bg-white font-bold text-black border-black rounded-lg p-1.5 shadow-md focus:outline-none focus:ring-2 focus:ring-yellow-600 text-base text-center"
         />
         {isDropdownOpen && filteredSuggestions.length > 0 && (
-          <div className="absolute left-0 right-0 mt-1 top-full bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 z-40">
+          <div className="mt-1 bg-white border-2 border-black rounded-lg shadow-xl max-h-60 overflow-y-auto divide-y divide-gray-200 w-full">
             {filteredSuggestions.map((m) => (
               <div
                 key={m._id}
@@ -291,6 +282,18 @@ export default function Shonchoi3() {
             ))}
           </div>
         )}
+      </div>
+
+      {/* Grand Total Bar */}
+      <div className="w-full text-center mt-12 text-xl md:text-2xl font-bold bg-yellow-500 p-3 rounded-lg border-2 border-black shadow-sm">
+        <h1>
+          মোট জমা:{" "}
+          {loading ? (
+            <span className="text-gray-500">Checking...</span>
+          ) : (
+            `${calculateGrandTotal()} `
+          )}
+        </h1>
       </div>
 
       {/* Add Member Button */}
