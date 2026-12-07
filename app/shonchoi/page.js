@@ -307,7 +307,7 @@ export default function Shonchoi() {
       </div>
 
       {isAdmin && (
-        <div className="flex justify-center my-6">
+        <div className="flex justify-center ">
           <button
             onClick={handleOpenAddModal}
             className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold text-3xl w-14 h-14 rounded-full border-2 border-black flex items-center justify-center shadow-md cursor-pointer transition-transform hover:scale-105"
